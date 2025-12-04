@@ -1,4 +1,5 @@
-import { srcx } from "..";
+import { describe, expect, it } from "vitest";
+import { srcx } from ".";
 
 describe("srcx", () => {
 	it("returns correct src and srcSet for absolute url", () => {

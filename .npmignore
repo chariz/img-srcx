@@ -1,7 +1,7 @@
 src/
-test/
+coverage/
 .editorconfig
-.eslintrc.json
-jest.config.js
+eslint.config.js
 pnpm-lock.yaml
 tsconfig.json
+vitest.config.ts
