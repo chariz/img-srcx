@@ -6,7 +6,7 @@ img-srcx
 
 **Tiny JSX helper function for high-DPI (Retina Display) images.**
 
-394 bytes minified and gzipped for ESM (830 bytes for ES5).
+417 bytes minified and gzipped for ESM (913 bytes for ES5).
 
 ## Installation
 
