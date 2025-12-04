@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { srcx } from ".";
 
-describe("srcx", () => {
-	it("returns correct src and srcSet for absolute url", () => {
+describe("path handling", () => {
+	it("handles absolute url", () => {
 		expect(srcx("http://www.google.com/google.jpg"))
 			.toEqual({
 				src: "http://www.google.com/google.jpg",
@@ -10,7 +10,7 @@ describe("srcx", () => {
 			});
 	});
 
-	it("returns correct src and srcSet for png", () => {
+	it("handles png", () => {
 		expect(srcx("/foo/bar.png"))
 			.toEqual({
 				src: "/foo/bar.png",
@@ -18,14 +18,16 @@ describe("srcx", () => {
 			});
 	});
 
-	it("returns correct src and srcSet for svg", () => {
+	it("handles svg", () => {
 		expect(srcx("/foo/bar.svg"))
 			.toEqual({
 				src: "/foo/bar.svg"
 			});
 	});
+});
 
-	it("returns correct src and srcSet for png with custom scales", () => {
+describe("scales", () => {
+	it("handles png with custom scales", () => {
 		expect(srcx("/foo/bar.png", { scales: [2] }))
 			.toEqual({
 				src: "/foo/bar.png",
@@ -33,21 +35,21 @@ describe("srcx", () => {
 			});
 	});
 
-	it("returns correct src and srcSet for png with no scales", () => {
+	it("handles png with no scales", () => {
 		expect(srcx("/foo/bar.png", { scales: [] }))
 			.toEqual({
 				src: "/foo/bar.png"
 			});
 	});
 
-	it("returns correct src and srcSet for svg with custom scales", () => {
+	it("handles svg with custom scales", () => {
 		expect(srcx("/foo/bar.svg", { scales: [2] }))
 			.toEqual({
 				src: "/foo/bar.svg"
 			});
 	});
 
-	it("returns correct src and srcSet for png with forced 2x scale", () => {
+	it("handles png with forced 2x scale", () => {
 		expect(srcx("/foo/bar.png", { forceScale: 2 }))
 			.toEqual({
 				src: "/foo/bar@2x.png",
@@ -55,14 +57,14 @@ describe("srcx", () => {
 			});
 	});
 
-	it("returns correct src and srcSet for png with forced 3x scale", () => {
+	it("handles png with forced 3x scale", () => {
 		expect(srcx("/foo/bar.png", { forceScale: 3 }))
 			.toEqual({
 				src: "/foo/bar@3x.png"
 			});
 	});
 
-	it("returns correct src and srcSet for svg with forced scale", () => {
+	it("handles svg with forced scale", () => {
 		expect(srcx("/foo/bar.svg", { forceScale: 2 }))
 			.toEqual({
 				src: "/foo/bar.svg"
