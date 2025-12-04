@@ -15,6 +15,7 @@ export function srcx(
 
 	let url: URL;
 	let isRelative = false;
+	const isEmpty = src === "";
 	try {
 		url = new URL(src);
 	} catch {
@@ -27,24 +28,26 @@ export function srcx(
 		return { src };
 	}
 
-	//     https://www.google.com/logos/google.jpg
-	// [protocol]  [  hostname  ][ dir ][name][ext]
+	// https://www.google.com/logos/google.jpg
+	// [proto ][  hostname  ][ dir ][name][ext]
 	const lastSlash = url.pathname.lastIndexOf("/");
 	const extIndex = url.pathname.lastIndexOf(".");
 	const ext = extIndex === -1 ? "" : url.pathname.substr(extIndex);
-	const dir = lastSlash === -1 ? "" : url.pathname.substr(0, lastSlash + 1);
-	const name = url.pathname.substr(lastSlash + 1, extIndex - lastSlash - 1);
+	const dir = url.pathname.substr(0, lastSlash + 1);
+	const name = url.pathname.substr(lastSlash + 1, extIndex === -1 ? undefined : extIndex - lastSlash - 1);
 
 	const initialScale = forceScale === undefined ? 1 : forceScale;
 	url.pathname = `${dir}${name}${initialScale <= 1 ? "" : `@${initialScale}x`}${ext}`;
-	const baseSrc = url.href.substr(isRelative ? 7 : 0);
+	// eslint-disable-next-line no-implicit-coercion
+	const basePos = (isRelative ? 7 : 0) + (+isEmpty);
+	const baseSrc = isEmpty ? "" : url.href.substr(basePos);
 	const srcSet: string[] = [];
 	for (const scale of scales) {
 		if (scale === initialScale || scale <= (forceScale || 0)) {
 			continue;
 		}
 		url.pathname = `${dir}${name}@${scale}x${ext}`;
-		srcSet.push(`${url.href.substr(isRelative ? 7 : 0)} ${scale}x`);
+		srcSet.push(`${url.href.substr(basePos)} ${scale}x`);
 	}
 
 	return {

@@ -24,6 +24,38 @@ describe("path handling", () => {
 				src: "/foo/bar.svg"
 			});
 	});
+
+	it("handles no extension", () => {
+		expect(srcx("/foo/bar"))
+			.toEqual({
+				src: "/foo/bar",
+				srcSet: "/foo/bar@2x 2x,/foo/bar@3x 3x"
+			});
+	});
+
+	it("handles no filename", () => {
+		expect(srcx("/"))
+			.toEqual({
+				src: "/",
+				srcSet: "/@2x 2x,/@3x 3x"
+			});
+	});
+
+	it("handles no path", () => {
+		expect(srcx(""))
+			.toEqual({
+				src: "",
+				srcSet: "@2x 2x,@3x 3x"
+			});
+	});
+
+	it("handles bare domain", () => {
+		expect(srcx("http://www.google.com"))
+			.toEqual({
+				src: "http://www.google.com/",
+				srcSet: "http://www.google.com/@2x 2x,http://www.google.com/@3x 3x"
+			});
+	});
 });
 
 describe("scales", () => {
