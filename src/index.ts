@@ -1,12 +1,41 @@
 // Disabling for ES5 compatibility
 /* eslint-disable unicorn/prefer-string-slice */
+
+/** Indicates the common scale factors for high-DPI images. */
 export type Scale = 1 | 2 | 3;
+
+/** Options object passed into `srcx()`. */
+export interface SrcxOptions {
+	/**
+	 * An array of image scales to use. Defaults to `[1, 2, 3]`. The lowest scale will be used as the
+	 * `src` attribute, and the remainder will be used as the `srcSet` attribute, unless `forceScale`
+	 * is set.
+	 */
+	scales?: Scale[];
+	/**
+	 * The minimum scale to use. If set, the `src` attribute will be set to the URL matching the
+	 * given scale, and the `srcSet` attribute will be set to the remaining scales above the given
+	 * scale.
+	 */
+	forceScale?: Scale;
+}
 
 const _scales: Scale[] = [1, 2, 3];
 
+/**
+ * Returns JSX properties for use on an `<img>` element. The `src` and `srcSet` attributes set as
+ * appropriate for the given parameters.
+ *
+ * Paths ending in `.svg` will be returned as-is, without `srcSet`.
+ *
+ * @param src The URL of the image to be displayed. Will be passed through exactly as the `src`
+ *            attribute, unless `forceScale` is set.
+ * @param options Optional object to control the scales that are output.
+ * @returns An object containing the attributes to be applied to an `<img>` element.
+ */
 export function srcx(
 	src: string,
-	options?: { scales?: Scale[]; forceScale?: Scale }
+	options?: SrcxOptions
 ): { src: string; srcSet?: string } {
 	const { scales = _scales, forceScale } = options ?? {};
 	if (forceScale === 1 || scales.length === 0) {
